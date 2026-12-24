@@ -3,3 +3,4 @@ bitbake-builds/
 valgrind-out.txt
 test.sh.log
 pyshtables.py
+bitbake-setup-venv/

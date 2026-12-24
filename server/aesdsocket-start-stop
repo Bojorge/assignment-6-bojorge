@@ -1,0 +1,26 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        echo "Starting aesdsocket"
+        # -S (start), -n (name), -x (executable), -- -d (argumentos para el programa)
+        start-stop-daemon -S -n aesdsocket -x /usr/bin/aesdsocket -- -d
+        ;;
+    stop)
+        echo "Stopping aesdsocket"
+        start-stop-daemon -K -n aesdsocket -s TERM
+        i=0
+        while pidof aesdsocket >/dev/null 2>&1 && [ "$i" -lt 50 ]; do
+            usleep 100000
+            i=$((i + 1))
+        done
+        rm -f /var/tmp/aesdsocketdata
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+
+exit 0
+
