@@ -3,9 +3,9 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 SRC_URI = "git://github.com/Bojorge/assignment-6-bojorge.git;protocol=https;branch=main"
 PV = "1.0+git${SRCPV}"
-SRCREV = "242f378978facd7a5a7600453bf4351218893e9d"
+SRCREV = "50573fe6577b704284934f60877265800f27a5cb"
 
-S = "${WORKDIR}/git"
+#S = "${WORKDIR}/git"
 
 TARGET_LDFLAGS += "-pthread -lrt"
 
